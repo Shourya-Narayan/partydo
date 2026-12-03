@@ -37,6 +37,22 @@ export const POKE_LINES = [
   'aansu ruk nahi rahe',
 ];
 
+export const SILENCED_BUBBLES = [
+  'okay sorry... chup hoon... (par party?)',
+  'theek hai, knife neeche rakho!!',
+  'muh band... bas aankhon se maang raha hoon',
+  'haan madam, ekdum shaant...',
+  'dara diya yaar... par treat toh chahiye',
+];
+
+export const SILENCED_SUBTITLES = [
+  '*pin-drop silence* ... (whispering: party?)',
+  'Bilkul chup. Ek shabd nahi bolunga. Bas treat de dena.',
+  'Okay okay sorry! Muh pe tape laga liya, ab khush?',
+  'Knife se darr lagta hai... par bhookh usse zyada lagti hai.',
+  'Ekdum silent mode ON. (Still waiting for party tho.)',
+];
+
 export const DUKH_STAGES = [
   { min: 0, label: 'Quietly Hoping', act: 'ACT I · SAD FACE' },
   { min: 15, label: 'Thoda Udaas', act: 'ACT I · SAD FACE' },

@@ -5,9 +5,11 @@ import { getDukhStage, GOLDEN_EXCUSE_INDEX, NO_EXCUSES } from '../data/copy';
 export default function GuiltArena({
   dukhLevel,
   dodgeCount,
+  isSilenced,
   faceRef,
   onRefuseAttempt,
   onAcceptParty,
+  onSilence,
 }) {
   const yesBtnRef = useRef(null);
   const noBtnRef = useRef(null);
@@ -194,6 +196,20 @@ export default function GuiltArena({
         >
           {isGoldenExcuse && <Zap size={14} strokeWidth={2.4} />}
           <span>{excuseLabel}</span>
+        </button>
+      </div>
+
+      {/* Playful "Chup Raho Tum 🔪" threat button */}
+      <div className="silence-row">
+        <button
+          type="button"
+          className={`btn-silence ${isSilenced ? 'is-active' : ''}`}
+          onClick={onSilence}
+        >
+          <span>Chup Raho Tum</span>
+          <span className="knife-emoji" aria-hidden="true">
+            🔪
+          </span>
         </button>
       </div>
     </section>

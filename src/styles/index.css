@@ -221,6 +221,27 @@ button {
   box-shadow: 0 0 14px #fde047;
 }
 
+.act-pill.is-silenced {
+  background: rgba(45, 11, 22, 0.78);
+  border-color: rgba(244, 63, 94, 0.45);
+  color: #fecdd3;
+}
+
+.act-pill.is-silenced .act-dot {
+  background: #fb7185;
+  box-shadow: 0 0 14px #f43f5e;
+}
+
+.stage-root.is-silenced-stage::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  box-shadow: inset 0 0 120px rgba(225, 29, 72, 0.24);
+  animation: fadeIn 0.25s ease;
+}
+
 @keyframes pulseDot {
   0%,
   100% {
@@ -345,6 +366,12 @@ button {
   color: #fef08a;
 }
 
+.poke-bubble.silenced {
+  background: rgba(38, 10, 20, 0.92);
+  border-color: rgba(244, 63, 94, 0.48);
+  color: #ffe4e6;
+}
+
 .living-face-btn {
   position: relative;
   width: clamp(168px, 24vw, 224px);
@@ -383,6 +410,59 @@ button {
 
 .living-face-btn.is-squishing .living-face-svg {
   transform: scale(1.09, 0.88) translateY(6px);
+}
+
+.living-face-btn.is-silenced .living-face-svg {
+  animation: scaredShiver 0.28s ease-in-out infinite;
+  filter: drop-shadow(0 18px 40px rgba(225, 29, 72, 0.26));
+}
+
+.mouth-tape {
+  transform-origin: 120px 155px;
+  animation: tapeSnap 0.24s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+.sweat-drop {
+  animation: sweatSlide 1.3s ease-in-out infinite;
+}
+
+@keyframes scaredShiver {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(-1.8px, 0.6px) rotate(-0.8deg);
+  }
+  75% {
+    transform: translate(1.8px, -0.6px) rotate(0.8deg);
+  }
+}
+
+@keyframes tapeSnap {
+  0% {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes sweatSlide {
+  0% {
+    transform: translateY(-3px);
+    opacity: 0.7;
+  }
+  65% {
+    transform: translateY(5px);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(8px);
+    opacity: 0.2;
+  }
 }
 
 .face-halo {
@@ -544,6 +624,10 @@ button {
 
 .sad-face-stamp.is-party {
   color: var(--gold-light);
+}
+
+.sad-face-stamp.is-silenced {
+  color: #fda4af;
 }
 
 .stamp-rule {
@@ -724,7 +808,7 @@ button {
   width: 100%;
 }
 
-/* Primary Glowing "Haan, Party Dunga" CTA */
+/* Primary Glowing "Haan, Party Dungi" CTA */
 .btn-yes {
   position: relative;
   display: inline-flex;
@@ -857,6 +941,59 @@ button {
       0 12px 34px rgba(0, 0, 0, 0.48),
       0 0 0 1px rgba(255, 255, 255, 0.65) inset;
   }
+}
+
+/* Playful "Chup Raho Tum 🔪" Threat Button */
+.silence-row {
+  display: flex;
+  justify-content: center;
+  margin-top: -6px;
+}
+
+.btn-silence {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(244, 63, 94, 0.34);
+  background: linear-gradient(135deg, rgba(48, 12, 24, 0.78), rgba(24, 9, 18, 0.82));
+  color: #fecdd3;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.36);
+  transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-silence:hover {
+  border-color: rgba(251, 113, 133, 0.72);
+  background: linear-gradient(135deg, rgba(88, 16, 36, 0.88), rgba(38, 11, 24, 0.9));
+  color: #fff1f2;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(225, 29, 72, 0.32);
+}
+
+.btn-silence:active {
+  transform: scale(0.96);
+}
+
+.btn-silence.is-active {
+  border-color: rgba(251, 113, 133, 0.85);
+  box-shadow: 0 0 24px rgba(244, 63, 94, 0.44);
+}
+
+.btn-silence .knife-emoji {
+  display: inline-block;
+  font-size: 15px;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.btn-silence:hover .knife-emoji,
+.btn-silence.is-active .knife-emoji {
+  transform: rotate(-22deg) scale(1.18);
 }
 
 /* =========================================================

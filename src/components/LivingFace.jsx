@@ -10,6 +10,7 @@ const LivingFace = forwardRef(function LivingFace(
   {
     dukhLevel,
     partyMode,
+    isSilenced,
     pointerRef,
     cryBurstToken,
     pokeMessage,
@@ -168,9 +169,11 @@ const LivingFace = forwardRef(function LivingFace(
 
   return (
     <div className="face-stage-wrap">
-      {/* Whispered plea bubble when poked */}
+      {/* Whispered plea bubble when poked or silenced */}
       <div
-        className={`poke-bubble ${pokeMessage ? 'visible' : ''} ${partyMode ? 'party' : ''}`}
+        className={`poke-bubble ${pokeMessage ? 'visible' : ''} ${partyMode ? 'party' : ''} ${
+          isSilenced && !partyMode ? 'silenced' : ''
+        }`}
         aria-live="polite"
       >
         {pokeMessage}
@@ -181,12 +184,14 @@ const LivingFace = forwardRef(function LivingFace(
         type="button"
         onClick={handleFaceClick}
         className={`living-face-btn ${partyMode ? 'is-party' : 'is-sad'} ${
-          isSquishing ? 'is-squishing' : ''
-        }`}
+          isSilenced && !partyMode ? 'is-silenced' : ''
+        } ${isSquishing ? 'is-squishing' : ''}`}
         aria-label={
           partyMode
             ? 'Happy party face — click for extra confetti'
-            : 'Interactive sad face — click to poke'
+            : isSilenced
+              ? 'Startled silenced sad face'
+              : 'Interactive sad face — click to poke'
         }
         style={{
           '--rx': `${look.rx.toFixed(2)}deg`,
@@ -363,24 +368,51 @@ const LivingFace = forwardRef(function LivingFace(
 
             {/* FACIAL FEATURES SHIFT WITH GAZE */}
             <g transform={`translate(${look.x * 4.5}, ${look.y * 3.5})`}>
+              {/* Nervous Sweat Drop when threatened with knife */}
+              {!partyMode && isSilenced && (
+                <g className="sweat-drop">
+                  <path
+                    d="M 183 68 C 190 80, 191 90, 183 94 C 175 90, 176 80, 183 68 Z"
+                    fill="url(#tearGloss)"
+                    stroke="rgba(255,255,255,0.45)"
+                    strokeWidth="1"
+                  />
+                  <circle cx="180.8" cy="85" r="2" fill="#ffffff" opacity="0.88" />
+                </g>
+              )}
+
               {/* EYEBROWS */}
               {!partyMode ? (
-                <g
-                  stroke="#13102b"
-                  strokeWidth="5.2"
-                  strokeLinecap="round"
-                  fill="none"
-                  opacity="0.92"
-                >
-                  {/* Left tragic brow (high inner corner, drooping outer) */}
-                  <path
-                    d={`M ${63} ${95 + browDrop + browTremor} Q ${79} ${89 - browLiftInner * 0.4} ${98} ${83 - browLiftInner + browTremor}`}
-                  />
-                  {/* Right tragic brow */}
-                  <path
-                    d={`M ${177} ${95 + browDrop - browTremor} Q ${161} ${89 - browLiftInner * 0.4} ${142} ${83 - browLiftInner - browTremor}`}
-                  />
-                </g>
+                isSilenced ? (
+                  <g
+                    stroke="#13102b"
+                    strokeWidth="5"
+                    strokeLinecap="round"
+                    fill="none"
+                    opacity="0.94"
+                  >
+                    {/* Startled high arched brows */}
+                    <path d="M 64 85 Q 81 73 98 82" />
+                    <path d="M 176 85 Q 159 73 142 82" />
+                  </g>
+                ) : (
+                  <g
+                    stroke="#13102b"
+                    strokeWidth="5.2"
+                    strokeLinecap="round"
+                    fill="none"
+                    opacity="0.92"
+                  >
+                    {/* Left tragic brow (high inner corner, drooping outer) */}
+                    <path
+                      d={`M ${63} ${95 + browDrop + browTremor} Q ${79} ${89 - browLiftInner * 0.4} ${98} ${83 - browLiftInner + browTremor}`}
+                    />
+                    {/* Right tragic brow */}
+                    <path
+                      d={`M ${177} ${95 + browDrop - browTremor} Q ${161} ${89 - browLiftInner * 0.4} ${142} ${83 - browLiftInner - browTremor}`}
+                    />
+                  </g>
+                )
               ) : (
                 <g
                   stroke="#3b0764"
@@ -584,6 +616,41 @@ const LivingFace = forwardRef(function LivingFace(
                     opacity="0.9"
                   />
                 </g>
+              ) : isSilenced ? (
+                /* Silenced Criss-Cross Tape Seal */
+                <g className="mouth-tape">
+                  <rect
+                    x="86"
+                    y="148"
+                    width="68"
+                    height="15"
+                    rx="4"
+                    transform="rotate(-14 120 155.5)"
+                    fill="rgba(241, 245, 249, 0.86)"
+                    stroke="rgba(15, 23, 42, 0.45)"
+                    strokeWidth="1.6"
+                  />
+                  <rect
+                    x="86"
+                    y="148"
+                    width="68"
+                    height="15"
+                    rx="4"
+                    transform="rotate(14 120 155.5)"
+                    fill="rgba(226, 232, 240, 0.92)"
+                    stroke="rgba(15, 23, 42, 0.45)"
+                    strokeWidth="1.6"
+                  />
+                  <line
+                    x1="108"
+                    y1="155.5"
+                    x2="132"
+                    y2="155.5"
+                    stroke="rgba(15, 23, 42, 0.25)"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </g>
               ) : (
                 <g>
                   {/* Quivering Dramatic Frown */}
@@ -637,11 +704,19 @@ const LivingFace = forwardRef(function LivingFace(
       </button>
 
       {/* Stylized Theatrical "SAD FACE" Stamp */}
-      <div className={`sad-face-stamp ${partyMode ? 'is-party' : ''}`}>
+      <div
+        className={`sad-face-stamp ${partyMode ? 'is-party' : ''} ${
+          isSilenced && !partyMode ? 'is-silenced' : ''
+        }`}
+      >
         <span className="stamp-rule" aria-hidden="true" />
         <span className="stamp-dot" aria-hidden="true" />
         <span className="stamp-text">
-          {partyMode ? 'SAD FACE RESOLVED · PARTY FACE' : 'SAD FACE'}
+          {partyMode
+            ? 'SAD FACE RESOLVED · PARTY FACE'
+            : isSilenced
+              ? 'SILENCED · SAD FACE'
+              : 'SAD FACE'}
         </span>
         <span className="stamp-dot" aria-hidden="true" />
         <span className="stamp-rule" aria-hidden="true" />

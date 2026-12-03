@@ -1,12 +1,16 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { SlidersHorizontal } from 'lucide-react';
 import LivingFace from './components/LivingFace';
 import StageCanvas from './components/StageCanvas';
 import GuiltArena from './components/GuiltArena';
 import TreatFeedbackBox from './components/TreatFeedbackBox';
-import CustomizerModal from './components/CustomizerModal';
-import { DRAMATIC_PLEAS, getDukhStage, POKE_LINES } from './data/copy';
-import { readPersonalization, syncUrlParams } from './utils/urlParams';
+import {
+  DRAMATIC_PLEAS,
+  getDukhStage,
+  POKE_LINES,
+  SILENCED_BUBBLES,
+  SILENCED_SUBTITLES,
+} from './data/copy';
+import { readPersonalization } from './utils/urlParams';
 
 export default function App() {
   const faceRef = useRef(null);
@@ -16,15 +20,17 @@ export default function App() {
     y: typeof window !== 'undefined' ? window.innerHeight * 0.45 : 360,
   });
   const pokeTimerRef = useRef(null);
+  const silenceTimerRef = useRef(null);
 
   const [dukhLevel, setDukhLevel] = useState(12);
   const [dodgeCount, setDodgeCount] = useState(0);
   const [partyMode, setPartyMode] = useState(false);
+  const [isSilenced, setIsSilenced] = useState(false);
+  const [silenceCount, setSilenceCount] = useState(0);
   const [cryBurstToken, setCryBurstToken] = useState(0);
   const [pokeMessage, setPokeMessage] = useState('');
   const [pokeIndex, setPokeIndex] = useState(0);
-  const [personalization, setPersonalization] = useState(() => readPersonalization());
-  const [customizerOpen, setCustomizerOpen] = useState(false);
+  const [personalization] = useState(() => readPersonalization());
 
   // Track pointer globally without triggering React re-renders
   useEffect(() => {
@@ -46,13 +52,27 @@ export default function App() {
     };
   }, []);
 
-  const showPokeBubble = useCallback((text) => {
+  const showPokeBubble = useCallback((text, duration = 2000) => {
     setPokeMessage(text);
     if (pokeTimerRef.current) clearTimeout(pokeTimerRef.current);
     pokeTimerRef.current = setTimeout(() => {
       setPokeMessage('');
-    }, 2000);
+    }, duration);
   }, []);
+
+  const handleSilence = useCallback(() => {
+    const idx = silenceCount % SILENCED_BUBBLES.length;
+    setSilenceCount((c) => c + 1);
+    setIsSilenced(true);
+    setDukhLevel((prev) => Math.min(100, prev + 10));
+    canvasRef.current?.triggerTearBurst(3, 1.15);
+    showPokeBubble(SILENCED_BUBBLES[idx], 3600);
+
+    if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+    silenceTimerRef.current = setTimeout(() => {
+      setIsSilenced(false);
+    }, 3600);
+  }, [silenceCount, showPokeBubble]);
 
   const handleFacePoke = useCallback(() => {
     if (partyMode) {
@@ -84,12 +104,17 @@ export default function App() {
   }, []);
 
   const handleAcceptParty = useCallback(() => {
+    if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
+    setIsSilenced(false);
     setPartyMode(true);
     setPokeMessage('');
   }, []);
 
   const handleReplay = useCallback(() => {
+    if (silenceTimerRef.current) clearTimeout(silenceTimerRef.current);
     setPartyMode(false);
+    setIsSilenced(false);
+    setSilenceCount(0);
     setDukhLevel(12);
     setDodgeCount(0);
     setCryBurstToken(0);
@@ -105,13 +130,8 @@ export default function App() {
 
   const handleStageBackgroundClick = (e) => {
     if (!partyMode) return;
-    if (e.target.closest('button, a, input, textarea, .treat-card, .modal-sheet')) return;
+    if (e.target.closest('button, a, input, textarea, .treat-card')) return;
     canvasRef.current?.triggerConfetti(e.clientX, e.clientY, 44);
-  };
-
-  const handleApplyPersonalization = (next) => {
-    setPersonalization(next);
-    syncUrlParams(next);
   };
 
   const dukhStage = getDukhStage(dukhLevel);
@@ -121,13 +141,15 @@ export default function App() {
     ? personalization.to
       ? `${personalization.to} ne dil jeet liya — ab apni pasand ki treat specify kar do!`
       : 'Dil khush kar diya! Ab apni pasand ki treat neeche specify kar do.'
-    : dodgeCount === 0 && personalization.to
-      ? `${personalization.to}, ${
-          personalization.reason
-            ? `${personalization.reason} ki treat abhi tak pending hai.`
-            : 'ek chhoti si treat se kya hi chala jayega?'
-        }`
-      : DRAMATIC_PLEAS[Math.min(dodgeCount, DRAMATIC_PLEAS.length - 1)];
+    : isSilenced
+      ? SILENCED_SUBTITLES[(Math.max(1, silenceCount) - 1) % SILENCED_SUBTITLES.length]
+      : dodgeCount === 0 && personalization.to
+        ? `${personalization.to}, ${
+            personalization.reason
+              ? `${personalization.reason} ki treat abhi tak pending hai.`
+              : 'ek chhoti si treat se kya hi chala jayega?'
+          }`
+        : DRAMATIC_PLEAS[Math.min(dodgeCount, DRAMATIC_PLEAS.length - 1)];
 
   const hasPersonalization = Boolean(
     personalization.to || personalization.from || personalization.reason
@@ -135,7 +157,9 @@ export default function App() {
 
   return (
     <div
-      className={`stage-root ${partyMode ? 'is-party' : 'is-noir'}`}
+      className={`stage-root ${partyMode ? 'is-party' : 'is-noir'} ${
+        isSilenced && !partyMode ? 'is-silenced-stage' : ''
+      }`}
       style={{ '--sadness': sadness.toFixed(3) }}
       onClick={handleStageBackgroundClick}
     >
@@ -154,9 +178,19 @@ export default function App() {
 
       {/* Top Theatrical Bar */}
       <header className="stage-topbar">
-        <div className={`act-pill ${partyMode ? 'is-party' : ''}`}>
+        <div
+          className={`act-pill ${partyMode ? 'is-party' : ''} ${
+            isSilenced && !partyMode ? 'is-silenced' : ''
+          }`}
+        >
           <span className="act-dot" aria-hidden="true" />
-          <span>{partyMode ? 'FINALE · PARTY PAKKI' : dukhStage.act}</span>
+          <span>
+            {partyMode
+              ? 'FINALE · PARTY PAKKI'
+              : isSilenced
+                ? 'SILENCED · OKAY SORRY'
+                : dukhStage.act}
+          </span>
         </div>
 
         {hasPersonalization && (
@@ -182,16 +216,6 @@ export default function App() {
             )}
           </div>
         )}
-
-        <button
-          type="button"
-          className="personalize-trigger"
-          onClick={() => setCustomizerOpen(true)}
-          aria-label="Personalize shareable link"
-        >
-          <SlidersHorizontal size={14} />
-          <span className="personalize-label">Personalize Link</span>
-        </button>
       </header>
 
       {/* Center Theatrical Stage */}
@@ -216,6 +240,7 @@ export default function App() {
           ref={faceRef}
           dukhLevel={dukhLevel}
           partyMode={partyMode}
+          isSilenced={isSilenced}
           pointerRef={pointerRef}
           cryBurstToken={cryBurstToken}
           pokeMessage={pokeMessage}
@@ -236,9 +261,11 @@ export default function App() {
           <GuiltArena
             dukhLevel={dukhLevel}
             dodgeCount={dodgeCount}
+            isSilenced={isSilenced}
             faceRef={faceRef}
             onRefuseAttempt={handleRefuseAttempt}
             onAcceptParty={handleAcceptParty}
+            onSilence={handleSilence}
           />
         ) : (
           <TreatFeedbackBox
@@ -256,13 +283,6 @@ export default function App() {
           ? 'CLICK ANYWHERE ON THE STAGE FOR EXTRA CONFETTI · SPECIFY YOUR TREAT & SEND IT BACK'
           : 'TIP: POKE THE SAD FACE OR TRY CLICKING "NAHI DUNGI" IF YOU DARE'}
       </footer>
-
-      <CustomizerModal
-        isOpen={customizerOpen}
-        initialValues={personalization}
-        onApply={handleApplyPersonalization}
-        onClose={() => setCustomizerOpen(false)}
-      />
     </div>
   );
 }
