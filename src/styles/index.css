@@ -591,6 +591,8 @@ button {
   font-weight: 400;
   font-size: clamp(3.35rem, 8.6vw, 6.2rem);
   letter-spacing: -0.01em;
+  padding: 0 0.14em 0 0.04em;
+  margin-right: -0.1em;
   background: linear-gradient(125deg, #ffffff 12%, #c7d2fe 48%, #7dd3fc 88%);
   -webkit-background-clip: text;
   background-clip: text;
@@ -1009,7 +1011,8 @@ button {
   font-family: var(--font-serif);
   font-style: italic;
   font-size: clamp(2rem, 4.8vw, 2.75rem);
-  line-height: 1;
+  line-height: 1.05;
+  padding-right: 0.12em;
   background: linear-gradient(120deg, #fef9c3, #fde047 55%, #f9a8d4);
   -webkit-background-clip: text;
   background-clip: text;
