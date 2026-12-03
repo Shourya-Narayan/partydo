@@ -92,7 +92,7 @@ export default function CustomizerModal({ isOpen, initialValues, onApply, onClos
             <input
               id="field-to"
               type="text"
-              placeholder="e.g. Rahul"
+              placeholder="e.g. Ananya"
               maxLength={40}
               value={to}
               onChange={(e) => setTo(e.target.value)}

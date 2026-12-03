@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Sparkles } from 'lucide-react';
-import { getDukhStage, NO_EXCUSES } from '../data/copy';
+import { Sparkles, Zap } from 'lucide-react';
+import { getDukhStage, GOLDEN_EXCUSE_INDEX, NO_EXCUSES } from '../data/copy';
 
 export default function GuiltArena({
   dukhLevel,
@@ -16,10 +16,12 @@ export default function GuiltArena({
   const [noPos, setNoPos] = useState(null);
 
   const stage = getDukhStage(dukhLevel);
-  const excuseLabel = NO_EXCUSES[Math.min(dodgeCount, NO_EXCUSES.length - 1)];
+  const excuseIndex = Math.min(dodgeCount, NO_EXCUSES.length - 1);
+  const excuseLabel = NO_EXCUSES[excuseIndex];
+  const isGoldenExcuse = excuseIndex === GOLDEN_EXCUSE_INDEX;
   const warmth = Math.min(1, dukhLevel / 100);
-  const noScale = Math.max(0.76, 1 - dodgeCount * 0.025);
-  const noOpacity = Math.max(0.68, 1 - dodgeCount * 0.03);
+  const noScale = isGoldenExcuse ? 1.02 : Math.max(0.78, 1 - dodgeCount * 0.022);
+  const noOpacity = isGoldenExcuse ? 1 : Math.max(0.72, 1 - dodgeCount * 0.028);
 
   const computeSafePosition = useCallback(() => {
     const vw = window.innerWidth;
@@ -151,7 +153,7 @@ export default function GuiltArena({
           <span>
             {dodgeCount === 0
               ? 'Ek "Haan" se yeh rona band ho sakta hai.'
-              : `${dodgeCount} baar mana kar chuke ho... aansu badh rahe hain.`}
+              : `${dodgeCount} baar mana kar chuki ho... aansu badh rahe hain.`}
           </span>
           <span>{dukhLevel >= 85 ? 'FLOOD ALERT' : 'TEAR LEVEL'}</span>
         </div>
@@ -167,13 +169,15 @@ export default function GuiltArena({
           onClick={onAcceptParty}
         >
           <Sparkles size={18} strokeWidth={2.2} />
-          <span>Haan, Party Dunga</span>
+          <span>Haan, Party Dungi</span>
         </button>
 
         <button
           ref={noBtnRef}
           type="button"
-          className={`btn-no ${noPos ? 'is-escaped' : ''}`}
+          className={`btn-no ${noPos ? 'is-escaped' : ''} ${
+            isGoldenExcuse ? 'is-golden-excuse' : ''
+          }`}
           style={
             noPos
               ? {
@@ -188,7 +192,8 @@ export default function GuiltArena({
           onTouchStart={handleDodge}
           onClick={handleDodge}
         >
-          {excuseLabel}
+          {isGoldenExcuse && <Zap size={14} strokeWidth={2.4} />}
+          <span>{excuseLabel}</span>
         </button>
       </div>
     </section>

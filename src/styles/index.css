@@ -786,7 +786,7 @@ button {
   }
 }
 
-/* Evasive "Nahi Dunga" Button */
+/* Evasive "Nahi Dungi" Button */
 .btn-no {
   display: inline-flex;
   align-items: center;
@@ -807,6 +807,7 @@ button {
     transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
     background 0.25s ease,
     border-color 0.25s ease,
+    box-shadow 0.25s ease,
     opacity 0.25s ease;
   white-space: nowrap;
   z-index: 30;
@@ -824,16 +825,49 @@ button {
   margin: 0;
 }
 
+/* Golden "Kuch Blinkit krdu?" Special Excuse */
+.btn-no.is-golden-excuse {
+  border: 1.5px solid rgba(254, 240, 138, 0.85);
+  background: linear-gradient(135deg, #fef08a 0%, #facc15 48%, #eab308 100%);
+  color: #140f05;
+  font-weight: 700;
+  box-shadow:
+    0 0 28px rgba(250, 204, 21, 0.58),
+    0 10px 30px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.42) inset;
+  animation: goldenPulse 1.4s ease-in-out infinite;
+}
+
+.btn-no.is-golden-excuse:hover {
+  border-color: #ffffff;
+  color: #140f05;
+}
+
+@keyframes goldenPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 22px rgba(250, 204, 21, 0.5),
+      0 10px 28px rgba(0, 0, 0, 0.42),
+      0 0 0 1px rgba(255, 255, 255, 0.4) inset;
+  }
+  50% {
+    box-shadow:
+      0 0 38px rgba(253, 224, 71, 0.82),
+      0 12px 34px rgba(0, 0, 0, 0.48),
+      0 0 0 1px rgba(255, 255, 255, 0.65) inset;
+  }
+}
+
 /* =========================================================
-   PARTY PASS (CELEBRATION EUPHORIA)
+   SPECIFY YOUR TREAT FEEDBACK BOX (CELEBRATION EUPHORIA)
    ========================================================= */
-.pass-section {
+.treat-section {
   width: 100%;
-  max-width: 680px;
+  max-width: 580px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 16px;
   animation: passEntrance 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
@@ -848,194 +882,213 @@ button {
   }
 }
 
-.picker-group {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  padding: 14px 16px;
-  border-radius: 20px;
-  background: rgba(26, 14, 34, 0.68);
-  border: 1px solid rgba(253, 224, 71, 0.2);
-  backdrop-filter: blur(18px);
-}
-
-.picker-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-}
-
-.picker-label {
-  width: 100%;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(254, 240, 138, 0.75);
-  margin-bottom: 2px;
-}
-
-.chip-btn {
-  padding: 7px 14px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.05);
-  color: rgba(250, 245, 255, 0.86);
-  font-size: 13px;
-  font-weight: 500;
-  transition: all 0.22s ease;
-}
-
-.chip-btn:hover {
-  border-color: rgba(253, 224, 71, 0.45);
-  background: rgba(253, 224, 71, 0.1);
-}
-
-.chip-btn.active {
-  border-color: rgba(254, 240, 138, 0.75);
-  background: linear-gradient(135deg, rgba(253, 224, 71, 0.26), rgba(244, 114, 182, 0.24));
-  color: #fef9c3;
-  box-shadow: 0 0 18px rgba(251, 191, 36, 0.24);
-}
-
-.custom-treat-input {
-  width: min(260px, 100%);
-  padding: 7px 13px;
-  border-radius: 999px;
-  border: 1px solid rgba(253, 224, 71, 0.45);
-  background: rgba(13, 8, 18, 0.8);
-  color: #fef9c3;
-  font-family: var(--font-sans);
-  font-size: 13px;
-  outline: none;
-  text-align: center;
-}
-
-.custom-treat-input::placeholder {
-  color: rgba(255, 255, 255, 0.42);
-}
-
-/* Holographic VIP Pass Card */
-.vip-pass-wrap {
-  width: 100%;
-  perspective: 1100px;
-}
-
-.vip-pass-card {
+.treat-card {
   position: relative;
   width: 100%;
-  border-radius: 24px;
-  padding: 22px 24px;
+  border-radius: 26px;
+  padding: 24px 26px;
   background:
     radial-gradient(
       360px circle at var(--gx, 50%) var(--gy, 50%),
-      rgba(254, 240, 138, 0.17),
+      rgba(254, 240, 138, 0.14),
       transparent 60%
     ),
-    linear-gradient(135deg, rgba(31, 18, 41, 0.94) 0%, rgba(20, 11, 29, 0.97) 58%, rgba(40, 17, 36, 0.94) 100%);
-  border: 1px solid rgba(253, 224, 71, 0.4);
+    linear-gradient(145deg, rgba(31, 17, 42, 0.92) 0%, rgba(19, 11, 29, 0.95) 56%, rgba(39, 16, 36, 0.92) 100%);
+  border: 1px solid rgba(253, 224, 71, 0.34);
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.56),
+    0 24px 60px rgba(0, 0, 0, 0.52),
     0 0 0 1px rgba(255, 255, 255, 0.06) inset;
-  transform: rotateX(var(--prx, 0deg)) rotateY(var(--pry, 0deg));
-  transition: transform 0.16s ease-out;
+  backdrop-filter: blur(20px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
   text-align: left;
-  overflow: hidden;
 }
 
-/* Ticket side cutouts */
-.vip-pass-card::before,
-.vip-pass-card::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: #140b1b;
-  border: 1px solid rgba(253, 224, 71, 0.32);
-  transform: translateY(-50%);
+.treat-card.is-nudged {
+  animation: gentleShake 0.42s ease;
 }
 
-.vip-pass-card::before {
-  left: -13px;
+@keyframes gentleShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-7px);
+  }
+  45% {
+    transform: translateX(7px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+  88% {
+    transform: translateX(4px);
+  }
 }
 
-.vip-pass-card::after {
-  right: -13px;
-}
-
-.pass-top-meta {
+.treat-top-meta {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 12px;
 }
 
-.pass-eyebrow {
+.treat-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   font-family: var(--font-mono);
   font-size: 10.5px;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   color: var(--gold-main);
 }
 
-.pass-code {
-  padding: 3px 10px;
-  border-radius: 6px;
-  background: rgba(253, 224, 71, 0.12);
-  border: 1px solid rgba(253, 224, 71, 0.32);
+.treat-dodge-badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(244, 114, 182, 0.14);
+  border: 1px solid rgba(244, 114, 182, 0.3);
   font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--gold-light);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #fbcfe8;
 }
 
-.pass-main-row {
+.treat-heading-block {
   display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-  flex-wrap: wrap;
-  padding-bottom: 14px;
-  border-bottom: 1px dashed rgba(253, 224, 71, 0.25);
-  margin-bottom: 14px;
+  flex-direction: column;
+  gap: 5px;
 }
 
-.pass-headline {
+.treat-heading {
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(2rem, 4.8vw, 2.75rem);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.8vw, 2.8rem);
   line-height: 1.05;
   padding-right: 0.12em;
-  background: linear-gradient(120deg, #fef9c3, #fde047 55%, #f9a8d4);
+  background: linear-gradient(120deg, #fef9c3 8%, #fde047 52%, #f9a8d4 94%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
-.pass-seal {
-  padding: 5px 11px;
-  border: 1.5px solid rgba(253, 224, 71, 0.7);
-  border-radius: 8px;
+.treat-sub {
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(254, 243, 199, 0.78);
+}
+
+.treat-form,
+.treat-locked-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.treat-textarea-shell {
+  border-radius: 18px;
+  background: rgba(10, 6, 16, 0.78);
+  border: 1px solid rgba(253, 224, 71, 0.24);
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.treat-textarea-shell:focus-within {
+  border-color: rgba(253, 224, 71, 0.68);
+  box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16);
+}
+
+.treat-textarea {
+  width: 100%;
+  min-height: 112px;
+  padding: 15px 16px 10px;
+  border: none;
+  background: transparent;
+  color: #fffdf7;
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.55;
+  resize: vertical;
+  outline: none;
+}
+
+.treat-textarea::placeholder {
+  color: rgba(244, 232, 255, 0.38);
+}
+
+.treat-textarea-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 14px 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.02);
   font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--gold-light);
-  transform: rotate(-3deg);
+  font-size: 10.5px;
+}
+
+.treat-mood-hint {
+  color: rgba(254, 240, 138, 0.72);
+}
+
+.treat-mood-hint.is-warning {
+  color: #fda4af;
+}
+
+.treat-char-count {
+  color: rgba(255, 255, 255, 0.42);
   white-space: nowrap;
 }
 
-.pass-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px 18px;
+.treat-quote-box {
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: rgba(12, 7, 19, 0.8);
+  border: 1px dashed rgba(253, 224, 71, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.treat-quote-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--gold-main);
+}
+
+.treat-quote-text {
+  font-size: 16.5px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: #fef9c3;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.treat-quote-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: rgba(249, 168, 212, 0.82);
+  padding-top: 4px;
+}
+
+.treat-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
 }
 
 .pass-field-label {
@@ -1046,41 +1099,6 @@ button {
   text-transform: uppercase;
   color: rgba(253, 224, 71, 0.65);
   margin-bottom: 3px;
-}
-
-.pass-field-val {
-  font-size: 15px;
-  font-weight: 600;
-  color: #fffdf7;
-  word-break: break-word;
-}
-
-.pass-field-val.highlight {
-  color: var(--gold-light);
-  font-size: 17px;
-}
-
-.pass-footer-note {
-  margin-top: 14px;
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  color: rgba(249, 168, 212, 0.85);
-}
-
-.pass-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  width: 100%;
 }
 
 .pass-btn {
@@ -1329,11 +1347,14 @@ button {
     align-items: center;
     gap: 6px;
   }
-  .vip-pass-card {
-    padding: 18px 20px;
+  .treat-card {
+    padding: 20px 18px;
   }
-  .pass-grid {
-    gap: 10px 12px;
+  .treat-actions {
+    width: 100%;
+  }
+  .treat-actions .pass-btn {
+    flex: 1 1 auto;
   }
   .modal-actions {
     flex-direction: column;

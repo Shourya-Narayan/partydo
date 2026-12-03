@@ -3,7 +3,7 @@ import { SlidersHorizontal } from 'lucide-react';
 import LivingFace from './components/LivingFace';
 import StageCanvas from './components/StageCanvas';
 import GuiltArena from './components/GuiltArena';
-import PartyPass from './components/PartyPass';
+import TreatFeedbackBox from './components/TreatFeedbackBox';
 import CustomizerModal from './components/CustomizerModal';
 import { DRAMATIC_PLEAS, getDukhStage, POKE_LINES } from './data/copy';
 import { readPersonalization, syncUrlParams } from './utils/urlParams';
@@ -105,7 +105,7 @@ export default function App() {
 
   const handleStageBackgroundClick = (e) => {
     if (!partyMode) return;
-    if (e.target.closest('button, a, input, .vip-pass-card, .modal-sheet')) return;
+    if (e.target.closest('button, a, input, textarea, .treat-card, .modal-sheet')) return;
     canvasRef.current?.triggerConfetti(e.clientX, e.clientY, 44);
   };
 
@@ -119,8 +119,8 @@ export default function App() {
 
   const dynamicSubtitle = partyMode
     ? personalization.to
-      ? `${personalization.to} ne dil jeet liya — lock in your official treat pass below.`
-      : 'Dil khush kar diya! Lock in your treat & share the official pass below.'
+      ? `${personalization.to} ne dil jeet liya — ab apni pasand ki treat specify kar do!`
+      : 'Dil khush kar diya! Ab apni pasand ki treat neeche specify kar do.'
     : dodgeCount === 0 && personalization.to
       ? `${personalization.to}, ${
           personalization.reason
@@ -241,7 +241,7 @@ export default function App() {
             onAcceptParty={handleAcceptParty}
           />
         ) : (
-          <PartyPass
+          <TreatFeedbackBox
             personalization={personalization}
             dodgeCount={dodgeCount}
             onReplay={handleReplay}
@@ -253,8 +253,8 @@ export default function App() {
       {/* Subtle Footer Hint */}
       <footer className="stage-footer">
         {partyMode
-          ? 'CLICK ANYWHERE ON THE STAGE FOR EXTRA CONFETTI · SCREENSHOT OR SAVE YOUR PASS'
-          : 'TIP: POKE THE SAD FACE OR TRY CLICKING "NAHI DUNGA" IF YOU DARE'}
+          ? 'CLICK ANYWHERE ON THE STAGE FOR EXTRA CONFETTI · SPECIFY YOUR TREAT & SEND IT BACK'
+          : 'TIP: POKE THE SAD FACE OR TRY CLICKING "NAHI DUNGI" IF YOU DARE'}
       </footer>
 
       <CustomizerModal
