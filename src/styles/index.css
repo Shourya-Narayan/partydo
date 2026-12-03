@@ -336,18 +336,21 @@ button {
 
 .poke-bubble {
   position: absolute;
-  top: -12px;
+  top: 4px;
   left: 50%;
-  transform: translate(-50%, -70%) scale(0.92);
+  transform: translate(-50%, -62%) scale(0.92);
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(16, 16, 36, 0.88);
+  background: rgba(16, 16, 36, 0.9);
   border: 1px solid rgba(125, 211, 252, 0.35);
   color: #e0f2fe;
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.04em;
+  max-width: min(88vw, 340px);
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   pointer-events: none;
   opacity: 0;
   transition: opacity 0.25s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -357,7 +360,7 @@ button {
 
 .poke-bubble.visible {
   opacity: 1;
-  transform: translate(-50%, -105%) scale(1);
+  transform: translate(-50%, -84%) scale(1);
 }
 
 .poke-bubble.party {

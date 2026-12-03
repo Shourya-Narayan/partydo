@@ -29,8 +29,9 @@ export default function GuiltArena({
     const vw = window.innerWidth;
     const vh = window.innerHeight;
     const btnRect = noBtnRef.current?.getBoundingClientRect();
-    const bw = btnRect ? btnRect.width : 170;
-    const bh = btnRect ? btnRect.height : 48;
+    // Reserve width for the widest excuse label (e.g. "Kuch Blinkit krdu?") so it never clips
+    const bw = Math.max(btnRect ? btnRect.width : 0, 240);
+    const bh = btnRect ? btnRect.height : 50;
 
     const padX = 20;
     const minY = 74;
